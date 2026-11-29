@@ -9,7 +9,7 @@ const projects = await getProjects();
 
 <BaseLayout>
   <!-- Заголовки для читалок екрана і пошуковиків, на екрані не видно -->
-  <h1 class="visually-hidden">{SITE.name}, designer</h1>
+  <h1 class="visually-hidden">{SITE.name}, {SITE.role.toLowerCase()} in Zurich, Switzerland and Kyiv, Ukraine</h1>
   <section class="container work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected work</h2>
     <ProjectGrid projects={projects} />

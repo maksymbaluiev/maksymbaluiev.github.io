@@ -31,6 +31,14 @@ export async function getProjects(): Promise<Project[]> {
   return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }
 
+// Підпис картинки за замовчуванням: «Назва, branding and graphic design by Maksym Baluiev»
+// (для пошуку і читалок екрана; точний підпис можна задати в alts у index.md)
+export function describe(project: Project): string {
+  const s = project.data.services.map((x) => x.toLowerCase());
+  const list = s.length > 1 ? `${s.slice(0, -1).join(', ')} and ${s.at(-1)}` : s[0];
+  return list ? `${project.data.title}, ${list} by Maksym Baluiev` : `${project.data.title} by Maksym Baluiev`;
+}
+
 // Обкладинка для головної: файл, назва якого починається з «cover» (напр. «Cover for main.jpg»).
 // Вона не показується в галереї проєкту. Якщо такого файлу немає, обкладинкою стає перша картинка.
 const isCoverFile = (file: string) => /^cover/i.test(file);
@@ -45,7 +53,7 @@ function ownImages(project: Project): ProjectImage[] {
       return {
         src: mod.default,
         file,
-        alt: project.data.alts[file] ?? `${project.data.title}, image ${i + 1}`,
+        alt: project.data.alts[file] ?? `${describe(project)}, image ${i + 1}`,
       };
     });
 }
@@ -64,7 +72,7 @@ function ownVideos(project: Project): ProjectVideo[] {
     .filter(([path]) => path.startsWith(prefix))
     .map(([path, url]) => {
       const file = path.slice(prefix.length);
-      return { video: url, file, alt: project.data.alts[file] ?? `${project.data.title}, video` };
+      return { video: url, file, alt: project.data.alts[file] ?? `${describe(project)}, video` };
     });
 }
 
@@ -81,9 +89,9 @@ export function getProjectImages(project: Project): ProjectMedia[] {
 /** Обкладинка для головної */
 export function getCover(project: Project): ProjectImage {
   if (project.data.cover) {
-    return { src: project.data.cover, file: 'cover', alt: project.data.coverAlt ?? project.data.title };
+    return { src: project.data.cover, file: 'cover', alt: project.data.coverAlt ?? describe(project) };
   }
   const own = ownImages(project);
   const pick = own.find((img) => isCoverFile(img.file)) ?? own[0] ?? placeholderImages(project)[0];
-  return { ...pick, alt: project.data.coverAlt ?? project.data.alts[pick.file] ?? project.data.title };
+  return { ...pick, alt: project.data.coverAlt ?? project.data.alts[pick.file] ?? describe(project) };
 }

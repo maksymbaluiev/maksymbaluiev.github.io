@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import { getImage, Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projectNode } from '../../lib/schema';
+import { SITE } from '../../site.config';
 import { getProjects, getProjectImages, getCover, isVideo, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
@@ -28,13 +30,18 @@ const og = await getImage({ src: getCover(project).src, width: 1200, height: 630
 const { title, summary, services, year, links, credits, half, halfCrop, crop, textAfter } = project.data;
 
 // Таблиця під описом: номер · назва · значення (сервіси тепер біля назви)
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [projectNode({ title, summary, services, year, url: pageUrl, image: new URL(og.src, Astro.site).href })];
+// Опис для пошуку: короткий текст проєкту + хто і де зробив
+const metaDescription = `${summary} By ${SITE.name}, ${SITE.role.toLowerCase()} in Zurich and Kyiv.`;
+
 const rows = [
   ...credits,
   ...(year ? [{ label: 'Year', value: String(year) }] : []),
 ];
 ---
 
-<BaseLayout title={title} description={summary} image={og.src} type="article">
+<BaseLayout title={`${title}, ${services.slice(0, 2).join(' & ')}`} description={metaDescription} image={og.src} type="article" schema={schema}>
   <article class="cols project">
     <!-- Ліва частина: на десктопі стоїть на місці, поки гортаються картинки -->
     <aside class="info">

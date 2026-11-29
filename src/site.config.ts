@@ -10,7 +10,9 @@ export const SITE = {
   plates: false,
   lang: 'en',
   description:
-    'Designer from Kyiv, based in Zurich. Brand identity, graphic design, motion, 3D, packaging and illustration.',
+    'Brand identity designer from Kyiv, based in Zurich, Switzerland. Logo design, brand identity, graphic design, motion, 3D, packaging and illustration for clients in Switzerland and Ukraine.',
+  // Коротка роль для заголовків сторінок і пошуку
+  role: 'Brand Identity Designer',
   intro:
     'Designer from Kyiv, currently based in Zurich, with 15 years of experience. My expertise spans brand identity, graphic design, motion, 3D, packaging, and illustration. I also experiment with product design and architecture, exploring new creative possibilities at the intersection of form and function.',
   location: 'Zürich, Switzerland',
