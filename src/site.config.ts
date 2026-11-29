@@ -2,7 +2,7 @@
 
 export const SITE = {
   // Адреса сайту. Якщо колись буде свій домен, міняй тут.
-  url: 'https://maksymbaluiev.github.io',
+  url: 'https://maksymbaluiev.com',
   name: 'Maksym Baluiev',
   // Палітра сайту: 'dark' (чорна), 'yellow' (жовта) або 'white' (біла). Кольори — у src/styles/tokens.css
   palette: 'white' as 'dark' | 'yellow' | 'white',
